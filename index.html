@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archives du futur · mémoires numériques</title>
+  <!-- Google Fonts & Font Awesome pour une touche design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #030c12;
+      background-image: radial-gradient(circle at 25% 0%, #132a36 0%, #030c12 45%);
+      color: #e8edf2;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* effet grain subtil */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wMjUiIC8+PC9zdmc+');
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* typographie titre */
+    h1, h2, h3, .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* conteneur principal */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header néon / verre */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff, #b0e0ff, #7aaec4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 25px #0099ff88);
+      margin-bottom: 1rem;
+    }
+
+    .glitch {
+      position: relative;
+      animation: glitch 2.5s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 100% { transform: skew(0deg, 0deg); opacity: 1; }
+      95% { transform: skew(0deg, 0deg); opacity: 1; }
+      96% { transform: skew(4deg, 1deg); opacity: 0.8; text-shadow: -2px 0 cyan, 2px 0 red; }
+      97% { transform: skew(-3deg, -0.5deg); opacity: 0.9; text-shadow: 3px 0 lime, -3px 0 magenta; }
+      98% { transform: skew(0deg, 0deg); }
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 1.5rem auto 2rem;
+      color: #ccddee;
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      background: rgba(1, 30, 45, 0.3);
+      border: 1px solid #2e5a70;
+    }
+
+    /* menu design glassmorphique */
+    .menu-flottant {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      margin: 0 auto 3rem;
+      max-width: 95%;
+      width: fit-content;
+      background: rgba(8, 30, 42, 0.7);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid #3b6d8b;
+      border-radius: 70px;
+      padding: 0.8rem 1.8rem;
+      box-shadow: 0 15px 35px rgba(0,30,50,0.5);
+    }
+
+    .menu-liste {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.8rem;
+    }
+
+    .menu-liste a {
+      color: #dfeef7;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.3rem 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu-liste a i {
+      font-size: 1.1rem;
+      color: #7fc3e0;
+    }
+
+    .menu-liste a:hover {
+      border-bottom-color: #70c8f0;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* sections cartes design */
+    .carte-section {
+      background: rgba(18, 40, 55, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid #2d6079;
+      border-radius: 50px;
+      padding: 3rem 2.5rem;
+      margin: 5rem 0;
+      box-shadow: 0 25px 40px -15px #00000080;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .carte-section:hover {
+      border-color: #5fa3c4;
+      transform: scale(1.01);
+    }
+
+    .carte-section h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #b3e4ff;
+      border-left: 6px solid #e06b3b;
+      padding-left: 1.5rem;
+    }
+
+    .carte-section h2 i {
+      font-size: 2.5rem;
+      color: #ff9f6e;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .badge-3d {
+      display: inline-block;
+      background: linear-gradient(145deg, #143e55, #0b2735);
+      padding: 0.25rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #3c839c;
+      color: #d5edff;
+      font-weight: 500;
+      box-shadow: 0 5px 0 #08202b;
+      margin: 0.5rem 0.3rem 0.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .stat-pulse {
+      background: #0e3444;
+      border-radius: 40px;
+      padding: 1.8rem;
+      border: 1px solid #4189a3;
+      box-shadow: 0 0 20px #2d8cbb33;
+      margin: 1.5rem 0;
+    }
+
+    .chiffre {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f5b895, #c0e0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* liste stylisée */
+    ul.liste-icones {
+      list-style: none;
+    }
+    ul.liste-icones li {
+      margin: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px dashed #2d5b70;
+      padding-bottom: 0.6rem;
+    }
+    ul.liste-icones li i {
+      width: 2rem;
+      color: #fdad74;
+      font-size: 1.4rem;
+    }
+
+    /* footer néon */
+    footer {
+      margin-top: 6rem;
+      padding: 4rem 2rem;
+      text-align: center;
+      border-top: 1px solid #1b5068;
+      background: rgba(0, 10, 18, 0.8);
+      border-radius: 80px 80px 0 0;
+      box-shadow: 0 -10px 30px #00151f;
+    }
+
+    .footer-lien {
+      color: #91c7e0;
+      font-weight: 400;
+      text-decoration: none;
+      border-bottom: 1px dotted;
+    }
+
+    /* animation pour les cartes au scroll */
+    @media (prefers-reduced-motion: no-preference) {
+      .carte-section {
+        view-timeline-name: --reveal;
+        animation: fade-up linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+      }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0.3; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO créatif -->
+    <div class="hero">
+      <h1 class="glitch">MÉMOIRES<br>NUMÉRIQUES</h1>
+      <p><i class="fas fa-database" style="margin-right: 10px;"></i> préserver l'éphémère binaire · archives du futur</p>
+      <div style="margin-top: 2rem; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+        <span class="badge-3d"><i class="far fa-clock"></i>  obsolescence</span>
+        <span class="badge-3d"><i class="fas fa-cloud-upload-alt"></i>  émulation</span>
+        <span class="badge-3d"><i class="fas fa-shield-alt"></i>  intégrité</span>
+      </div>
+    </div>
+
+    <!-- MENU DESIGN FLOTTANT -->
+    <nav class="menu-flottant">
+      <div class="menu-liste">
+        <a href="#def"><i class="fas fa-book-open"></i> Définition</a>
+        <a href="#fragile"><i class="fas fa-skull-crosswalk"></i> Fragilité</a>
+        <a href="#strat"><i class="fas fa-box-archive"></i> Stratégies</a>
+        <a href="#format"><i class="fas fa-file-code"></i> Formats</a>
+        <a href="#inst"><i class="fas fa-university"></i> Institutions</a>
+        <a href="#ethic"><i class="fas fa-scale-balanced"></i> Éthique</a>
+      </div>
+    </nav>
+
+    <!-- SECTION 1 DÉFINITION -->
+    <section id="def" class="carte-section">
+      <h2><i class="fas fa-atom"></i> 1. L'essence des mémoires numériques</h2>
+      <p style="font-size: 1.3rem;">Bits, photons, et traces — la mémoire numérique est notre nouveau sédiment culturel. Elle englobe œuvres, données, échanges, <strong>logiciels, jeux, mondes virtuels</strong>… tout ce qui peut être codé.</p>
+      <div class="grid-2col">
+        <div class="stat-pulse">
+          <span class="chiffre">2.5 milliards</span>
+          <p>de gigaoctets générés chaque jour dans le monde. Sans préservation, 99% disparaîtront en un siècle.</p>
+        </div>
+        <div style="background: #0b2633; border-radius: 30px; padding: 1.5rem;">
+          <i class="fas fa-radio" style="font-size: 2.5rem; color: #ffaa70;"></i>
+          <h3 style="margin: 1rem 0 0.5rem; color: #c5e2ff;">Premier signal numérique</h3>
+          <p>1951 : premier enregistrement musical numérisé (ordinateur Ferranti Mark 1). Il a fallu 60 ans pour le restaurer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 FRAGILITÉ -->
+    <section id="fragile" class="carte-section">
+      <h2><i class="fas fa-bolt"></i> 2. Fragilité du silicium</h2>
+      <ul class="liste-icones">
+        <li><i class="fas fa-compact-disc"></i> <strong>Dégradation physique</strong> — disques durs (3-5 ans), bandes magnétiques (10-20 ans), SSD (charge électrique qui fuit).</li>
+        <li><i class="fas fa-computer"></i> <strong>Obsolescence matérielle</strong> — lecteurs Zip, disquettes 8", interfaces disparues.</li>
+        <li><i class="fas fa-window-maximize"></i> <strong>Dépendance logicielle</strong> — un fichier .docx de 2030 sera-t-il lisible en 2100 ?</li>
+        <li><i class="fas fa-cloud"></i> <strong>Faillite des plateformes</strong> — MySpace a perdu 12 ans de musique (2019).</li>
+      </ul>
+      <div style="background:#0e3140; border-radius: 40px; padding:2rem; margin-top:1.5rem;">
+        <span style="font-weight:600;">⚠️ La demi-vie d’un lien web est de 2 ans.</span> Le web disparaît plus vite que le papyrus.
+      </div>
+    </section>
+
+    <!-- SECTION 3 STRATÉGIES -->
+    <section id="strat" class="carte-section">
+      <h2><i class="fas fa-toolbox"></i> 3. Stratégies de sauvegarde</h2>
+      <div class="grid-2col">
+        <div>
+          <h3><i class="fas fa-copy" style="color:#6ec8ff;"></i> Migration</h3>
+          <p>Convertir les fichiers vers des formats pérennes (PDF/A, TIFF, WAV).</p>
+        </div>
+        <div>
+          <h3><i class="fas fa-gamepad" style="color:#ffb07c;"></i> Émulation</h3>
+          <p>Recréer l'environnement d'origine (jeux, bornes interactives).</p>
+        </div>
+        <div>
+          <h3><i class="fas fa-globe-asia"></i> Redondance</h3>
+          <p>LOCKSS — des copies sur plusieurs continents.</p>
+        </div>
+        <div>
+          <h3><i class="fas fa-microchip"></i> Rétro-ingénierie</h3>
+          <p>Sauver des données de formats propriétaires morts.</p>
+        </div>
+      </div>
+      <div class="stat-pulse" style="margin-top:1.5rem;">
+        <p><i class="fas fa-quote-right" style="margin-right:10px;"></i> La meilleure stratégie ? <strong>Combiner migration, émulation et préservation du matériel.</strong></p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 FORMATS & OBSOLESCENCE -->
+    <section id="format" class="carte-section">
+      <h2><i class="fas fa-file-signature"></i> 4. Formats, standards, pièges</h2>
+      <p>Un format fermé = une potentielle prison numérique. Favoriser les formats ouverts et documentés :</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 2rem 0;">
+        <span class="badge-3d"><i class="fas fa-file-alt"></i> TXT / UTF-8</span>
+        <span class="badge-3d"><i class="fas fa-file-pdf"></i> PDF/A-1</span>
+        <span class="badge-3d"><i class="fas fa-image"></i> TIFF</span>
+        <span class="badge-3d"><i class="fas fa-headphones"></i> WAV / FLAC</span>
+        <span class="badge-3d"><i class="fas fa-video"></i> FFV1 / MKV</span>
+      </div>
+      <h3>👾 Obsolescence fulgurante</h3>
+      <p>Les jeux sur support LaserDisc, les CD-i, les disquettes Amiga… sans émulation, ces pans de culture sont morts.</p>
+    </section>
+
+    <!-- SECTION 5 PATRIMOINE & INSTITUTIONS -->
+    <section id="inst" class="carte-section">
+      <h2><i class="fas fa-landmark"></i> 5. Gardiennes de la mémoire</h2>
+      <ul class="liste-icones">
+        <li><i class="fas fa-france"></i> BnF — dépôt légal du web français (2006)</li>
+        <li><i class="fas fa-globe"></i> Internet Archive — 800 milliards de pages web</li>
+        <li><i class="fas fa-north-europe"></i> Bibliothèques nordiques — archives des médias sociaux</li>
+        <li><i class="fas fa-robot"></i> Stanford Libraries — préservation de logiciels</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 6 ÉTHIQUE -->
+    <section id="ethic" class="carte-section">
+      <h2><i class="fas fa-dove"></i> 6. Éthique : que garder, qu'oublier ?</h2>
+      <p>Chaque choix de conservation est aussi un oubli. Qui décide ?</p>
+      <div class="grid-2col">
+        <div>
+          <i class="fas fa-user-secret" style="font-size:2rem;"></i>
+          <h3>Vie privée</h3>
+          <p>Faut-il archiver les tweets supprimés, les données de santé ?</p>
+        </div>
+        <div>
+          <i class="fas fa-people-arrows" style="font-size:2rem;"></i>
+          <h3>Minorités invisibles</h3>
+          <p>Les mémoires LGBTQ+, les langues en danger sont sous-représentées.</p>
+        </div>
+        <div>
+          <i class="fas fa-skull" style="font-size:2rem;"></i>
+          <h3>Contenus sensibles</h3>
+          <p>Conserver des propos haineux à titre historique ou les effacer ?</p>
+        </div>
+        <div>
+          <i class="fas fa-leaf" style="font-size:2rem;"></i>
+          <h3>Empreinte carbone</h3>
+          <p>Les data centers archivistes ont un coût écologique.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- citation intermède -->
+    <div style="text-align:center; padding:3rem 1rem;">
+      <span style="font-size: 2rem; color: #7ab3cc;">“</span>
+      <p style="font-size: 1.8rem; font-style: italic; max-width: 800px; margin:0 auto;">Le numérique n’oublie jamais… à condition qu’on s’en souvienne.</p>
+      <span style="font-size: 2rem; color: #7ab3cc;">”</span>
+    </div>
+  </div> <!-- fin container -->
+
+  <!-- FOOTER -->
+  <footer>
+    <p style="font-size: 1.5rem; font-weight: 300;">🪐 2025 · ARCHIVES DU FUTUR</p>
+    <p>mémoires numériques — un devoir de transmission</p>
+    <div style="margin: 2rem 0; display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
+      <a href="#" class="footer-lien"><i class="fab fa-github"></i> github</a>
+      <a href="#" class="footer-lien"><i class="fas fa-archive"></i> about</a>
+      <a href="#" class="footer-lien"><i class="fas fa-envelope"></i> contact</a>
+    </div>
+    <p style="opacity:0.6">conçu avec <i class="fas fa-heart" style="color:#d46848;"></i> pour la préservation</p>
+  </footer>
+
+  <!-- petite interaction fluide -->
+  <script>
+    // ajout d'un effet de suivi de souris optionnel (doux)
+    document.querySelectorAll('.carte-section').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--x', `${x}px`);
+        card.style.setProperty('--y', `${y}px`);
+      });
+    });
+  </script>
+  <style>
+    /* petit effet de spotlight au survol sur les cartes */
+    .carte-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .carte-section::after {
+      content: '';
+      position: absolute;
+      top: calc(var(--y, 0) - 200px);
+      left: calc(var(--x, 0) - 200px);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle at center, rgba(125, 200, 255, 0.08) 0%, transparent 70%);
+      opacity: 0.8;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .carte-section:hover::after {
+      opacity: 1;
+    }
+    .carte-section > * {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</body>
+</html>
